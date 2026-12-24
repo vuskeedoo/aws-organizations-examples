@@ -21,7 +21,7 @@ The [sample audit](reports/audit.md) groups simulated AWS charges by account and
 <details>
 <summary>Run local checks</summary>
 
-Use a Python 3.12 virtual environment on Linux or Windows x86-64. The checks use mock AWS providers and require no AWS credentials.
+On Linux or Windows x86-64, activate a Python 3.12 virtual environment outside the repository. The checks use mock providers and require no AWS credentials.
 
 ```sh
 python -m pip install -r requirements-dev.txt
