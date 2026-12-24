@@ -3,6 +3,11 @@ variable "name" {
   type        = string
 }
 
+variable "provider_arn" {
+  description = "Existing GitHub IAM OIDC provider ARN"
+  type        = string
+}
+
 variable "environment" {
   description = "One GitHub Environment"
   type        = string
@@ -10,11 +15,6 @@ variable "environment" {
 
 variable "subject" {
   description = "Exact repository and environment sub value"
-  type        = string
-}
-
-variable "provider_arn" {
-  description = "Existing GitHub IAM OIDC provider ARN"
   type        = string
 }
 
