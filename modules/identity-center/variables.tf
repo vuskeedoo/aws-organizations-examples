@@ -3,14 +3,15 @@ variable "instance_arn" {
   type        = string
 }
 
+variable "config_dir" {
+  description = "Group mapping folder"
+  type        = string
+  default     = null
+}
+
 variable "group_ids" {
   description = "Group key to identity store ID"
   type        = map(string)
-}
-
-variable "members" {
-  description = "Member account name to ID and leaf OU, excluding management"
-  type        = map(object({ id = string, ou = string }))
 }
 
 variable "management_id" {
@@ -19,10 +20,9 @@ variable "management_id" {
   default     = "111111111111"
 }
 
-variable "config_dir" {
-  description = "Group mapping folder"
-  type        = string
-  default     = null
+variable "members" {
+  description = "Member account name to ID and leaf OU, excluding management"
+  type        = map(object({ id = string, ou = string }))
 }
 
 variable "tags" {

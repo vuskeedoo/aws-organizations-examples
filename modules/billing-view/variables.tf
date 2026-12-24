@@ -3,14 +3,14 @@ variable "name" {
   type        = string
 }
 
-variable "accounts" {
-  description = "Included linked account IDs"
-  type        = list(string)
-}
-
 variable "source_arn" {
   description = "Primary billing view ARN"
   type        = string
+}
+
+variable "accounts" {
+  description = "Included linked account IDs"
+  type        = list(string)
 }
 
 variable "recipient" {
