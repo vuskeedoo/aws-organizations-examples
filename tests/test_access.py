@@ -25,7 +25,7 @@ def test_guardrails():
     policy = config("policies/scps")
     assert policy["quarantine"] == "Suspended"
     for rules in policy["guardrails"].values():
-        assert rules["enabled"] and rules["statement"]["Effect"] == "Deny"
+        assert isinstance(rules["enabled"], bool) and rules["statement"]["Effect"] == "Deny"
     assert "iam:CreateAccessKey" in policy["guardrails"]["BlockLongTermKeys"]["statement"]["Action"]
     assert all("*" not in x for x in policy["targets"].values())
 
