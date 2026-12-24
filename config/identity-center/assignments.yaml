@@ -1,31 +1,32 @@
+---
 platform-engineers:
   developer:
     accounts:
-    - company-platform-dev
-    - company-platform-stage
+      - company-platform-dev
+      - company-platform-stage
   production-observer:
     accounts:
-    - company-platform-prod
+      - company-platform-prod
 analytics-engineers:
   developer:
     accounts:
-    - company-analytics-dev
+      - company-analytics-dev
   production-observer:
     accounts:
-    - company-analytics-prod
+      - company-analytics-prod
 security-auditors:
   security-audit:
     all_member_accounts: true
 devops-engineers:
   infrastructure-operator:
     organizational_units:
-    - Infrastructure
-    - NonProd
+      - Infrastructure
+      - NonProd
 finance:
   billing-readonly:
     accounts:
-    - company-infra-shared-services
+      - company-infra-shared-services
 contractors:
   contractor:
     accounts:
-    - company-platform-sandbox
+      - company-platform-sandbox

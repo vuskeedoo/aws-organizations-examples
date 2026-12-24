@@ -6,21 +6,28 @@ import yaml
 
 
 def config(key):
-    return yaml.safe_load(Path("config", key + ".yaml").read_text())
+    """Load a named YAML file from the configuration directory."""
+    return yaml.safe_load(Path("config", key + ".yaml").read_text(encoding="utf-8"))
 
 
-def access():
+def _members(units):
     accounts = config("accounts")
     org = config("organization")
-    units = config("organizational-units")
-    perms = config("identity-center/permission-sets")
-    groups = config("identity-center/groups")
     inventory = {f"{org['prefix']}-{k}": v for k, v in accounts.items() if v["ou"]}
     if len({a["id"] for a in accounts.values()}) != len(accounts):
         raise ValueError("Duplicate account IDs")
     for k, v in inventory.items():
         if v["ou"] not in units:
             raise ValueError(k)
+    return inventory
+
+
+def access():
+    """Return validated group, permission set and account assignments."""
+    units = config("organizational-units")
+    inventory = _members(units)
+    perms = config("identity-center/permission-sets")
+    groups = config("identity-center/groups")
     rows = set()
     for g, assignments in config("identity-center/assignments").items():
         if g not in groups:
@@ -47,6 +54,7 @@ def access():
 
 
 def discover(client):
+    """Collect account names by ID across all Organizations pages."""
     return {
         a["Id"]: a["Name"]
         for page in client.get_paginator("list_accounts").paginate()

@@ -1,8 +1,3 @@
-variable "instance_arn" {
-  description = "Identity Center instance ARN"
-  type        = string
-}
-
 variable "config_dir" {
   description = "Group mapping folder"
   type        = string
@@ -12,6 +7,11 @@ variable "config_dir" {
 variable "group_ids" {
   description = "Group key to identity store ID"
   type        = map(string)
+}
+
+variable "instance_arn" {
+  description = "Identity Center instance ARN"
+  type        = string
 }
 
 variable "management_id" {

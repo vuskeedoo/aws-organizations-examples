@@ -1,8 +1,12 @@
-# Billing configuration and exports
-variable "folder" {
-  description = "Root configuration path"
+variable "create_monitor" {
+  description = "Create the service monitor only when absent"
+  type        = bool
+  default     = false
+}
+
+variable "email" {
+  description = "Budget and anomaly alert subscriber"
   type        = string
-  default     = null
 }
 
 variable "enable_tags" {
@@ -17,16 +21,10 @@ variable "export_bucket" {
   default     = null
 }
 
-# Alerts and anomaly detection
-variable "email" {
-  description = "Budget and anomaly alert subscriber"
+variable "folder" {
+  description = "Root configuration path"
   type        = string
-}
-
-variable "create_monitor" {
-  description = "Create the service monitor only when absent"
-  type        = bool
-  default     = false
+  default     = null
 }
 
 variable "monitor_arn" {
@@ -35,7 +33,6 @@ variable "monitor_arn" {
   default     = null
 }
 
-# Resource tags
 variable "tags" {
   description = "Additional resource tags"
   type        = map(string)

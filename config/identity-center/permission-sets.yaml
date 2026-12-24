@@ -1,42 +1,43 @@
+---
 developer:
   duration: PT4H
   actions:
-  - eks:DescribeCluster
-  - eks:ListClusters
-  - cloudwatch:GetMetricData
-  - logs:DescribeLogGroups
-  - ecr:DescribeRepositories
+    - eks:DescribeCluster
+    - eks:ListClusters
+    - cloudwatch:GetMetricData
+    - logs:DescribeLogGroups
+    - ecr:DescribeRepositories
 production-observer:
   duration: PT4H
   actions:
-  - eks:DescribeCluster
-  - cloudwatch:GetMetricData
-  - cloudwatch:ListMetrics
+    - eks:DescribeCluster
+    - cloudwatch:GetMetricData
+    - cloudwatch:ListMetrics
 security-audit:
   duration: PT4H
   actions:
-  - iam:ListRoles
-  - iam:ListUsers
-  - iam:GetAccountSummary
-  - cloudtrail:DescribeTrails
-  - ec2:DescribeSecurityGroups
-  - s3:ListAllMyBuckets
+    - iam:ListRoles
+    - iam:ListUsers
+    - iam:GetAccountSummary
+    - cloudtrail:DescribeTrails
+    - ec2:DescribeSecurityGroups
+    - s3:ListAllMyBuckets
 infrastructure-operator:
   duration: PT1H
   actions:
-  - ec2:DescribeInstances
-  - ec2:DescribeSubnets
-  - eks:DescribeCluster
-  - eks:ListClusters
-  - eks:ListNodegroups
+    - ec2:DescribeInstances
+    - ec2:DescribeSubnets
+    - eks:DescribeCluster
+    - eks:ListClusters
+    - eks:ListNodegroups
 billing-readonly:
   duration: PT4H
   actions:
-  - ce:GetCostAndUsage
-  - ce:GetDimensionValues
-  - ce:GetTags
-  - budgets:ViewBudget
+    - ce:GetCostAndUsage
+    - ce:GetDimensionValues
+    - ce:GetTags
+    - budgets:ViewBudget
 contractor:
   duration: PT1H
   actions:
-  - eks:DescribeCluster
+    - eks:DescribeCluster
