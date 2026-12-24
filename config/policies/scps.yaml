@@ -1,0 +1,237 @@
+targets:
+  Workloads:
+  - sts
+  - iam
+  - ec2
+  - eks
+  - eks-auth
+  - ecr
+  - ecr-public
+  - elasticloadbalancing
+  - autoscaling
+  - logs
+  - cloudwatch
+  - events
+  - sqs
+  - ec2messages
+  - ssmmessages
+  - ssm
+  - pricing
+  - kms
+  - sns
+  - scheduler
+  - rds
+  - rds-db
+  - secretsmanager
+  - s3
+  - dynamodb
+  - route53
+  - acm
+  - tag
+  - xray
+  - aps
+  - es
+  - aoss
+  - elasticache
+  - budgets
+  - ce
+  - cloudtrail
+  - organizations
+  - config
+  - guardduty
+  - securityhub
+  Sandbox:
+  - sts
+  - iam
+  - ec2
+  - eks
+  - eks-auth
+  - ecr
+  - ecr-public
+  - elasticloadbalancing
+  - autoscaling
+  - logs
+  - cloudwatch
+  - events
+  - sqs
+  - ec2messages
+  - ssmmessages
+  - ssm
+  - pricing
+  - kms
+  - sns
+  - scheduler
+  - rds
+  - rds-db
+  - secretsmanager
+  - s3
+  - dynamodb
+  - route53
+  - acm
+  - tag
+  - xray
+  - aps
+  - es
+  - aoss
+  - elasticache
+  - budgets
+  - ce
+  - cloudtrail
+  - organizations
+  - config
+  - guardduty
+  - securityhub
+quarantine: Suspended
+global_actions:
+- iam:*
+- organizations:*
+- route53:*
+- cloudfront:*
+- support:*
+- budgets:*
+- ce:*
+- pricing:*
+- sts:*
+guardrails:
+  PreventDeparture:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: PreventDeparture
+      Effect: Deny
+      Action:
+      - organizations:LeaveOrganization
+      - account:CloseAccount
+      Resource: '*'
+  KeepAuditLogs:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: KeepAuditLogs
+      Effect: Deny
+      Action:
+      - cloudtrail:StopLogging
+      - cloudtrail:DeleteTrail
+      - cloudtrail:UpdateTrail
+      Resource: '*'
+  KeepSecurityServices:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: KeepSecurityServices
+      Effect: Deny
+      Action:
+      - guardduty:DeleteDetector
+      - guardduty:DisassociateFromAdministratorAccount
+      - securityhub:DisableSecurityHub
+      - config:StopConfigurationRecorder
+      Resource: '*'
+  BlockLongTermKeys:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: BlockLongTermKeys
+      Effect: Deny
+      Action:
+      - iam:CreateAccessKey
+      Resource: '*'
+  KeepPublicAccessBlock:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: KeepPublicAccessBlock
+      Effect: Deny
+      Action:
+      - s3:PutAccountPublicAccessBlock
+      - s3:PutBucketPublicAccessBlock
+      Resource: '*'
+      Condition:
+        ArnNotLike:
+          aws:PrincipalArn: arn:aws:iam::*:role/OrganizationSecurityAutomation
+  RequireIMDSv2:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: RequireIMDSv2
+      Effect: Deny
+      Action:
+      - ec2:RunInstances
+      Resource: arn:aws:ec2:*:*:instance/*
+      Condition:
+        StringNotEquals:
+          ec2:MetadataHttpTokens: required
+  EncryptEBS:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: EncryptEBS
+      Effect: Deny
+      Action:
+      - ec2:CreateVolume
+      - ec2:RunInstances
+      Resource: arn:aws:ec2:*:*:volume/*
+      Condition:
+        Bool:
+          ec2:Encrypted: 'false'
+  ApprovedImages:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: ApprovedImages
+      Effect: Deny
+      Action:
+      - ec2:RunInstances
+      Resource: arn:aws:ec2:*:*:image/ami-*
+      Condition:
+        StringNotEquals:
+          ec2:Owner:
+          - amazon
+          - '111111121112'
+  SandboxCompute:
+    enabled: true
+    targets:
+    - Sandbox
+    statement:
+      Sid: SandboxCompute
+      Effect: Deny
+      Action:
+      - ec2:RunInstances
+      Resource: arn:aws:ec2:*:*:instance/*
+      Condition:
+        StringLike:
+          ec2:InstanceType:
+          - '*.metal*'
+          - '*.24xlarge'
+          - '*.48xlarge'
+          - p*
+          - g*
+  RequiredTags:
+    enabled: true
+    targets:
+    - Workloads
+    - Sandbox
+    statement:
+      Sid: RequiredTags
+      Effect: Deny
+      Action:
+      - ec2:RunInstances
+      Resource: arn:aws:ec2:*:*:instance/*
+      Condition:
+        'Null':
+          aws:RequestTag/CostCenter: 'true'

@@ -1,0 +1,18 @@
+platform-engineers:
+  display_name: platform-engineers
+  source: external
+analytics-engineers:
+  display_name: analytics-engineers
+  source: external
+security-auditors:
+  display_name: security-auditors
+  source: external
+devops-engineers:
+  display_name: devops-engineers
+  source: external
+finance:
+  display_name: finance
+  source: external
+contractors:
+  display_name: contractors
+  source: external

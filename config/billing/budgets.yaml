@@ -1,0 +1,9 @@
+platform-dev:
+  usd: 500
+  account: '111111181118'
+platform-stage:
+  usd: 900
+  account: '111111191119'
+platform-prod:
+  usd: 6500
+  account: '111111211121'

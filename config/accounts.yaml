@@ -1,0 +1,39 @@
+mgmt-billing:
+  id: '111111111111'
+  ou: null
+sec-audit:
+  id: '111111121112'
+  ou: Security
+sec-log-archive:
+  id: '111111131113'
+  ou: Security
+sec-identity:
+  id: '111111141114'
+  ou: Security
+infra-shared-services:
+  id: '111111151115'
+  ou: Infrastructure
+infra-networking:
+  id: '111111161116'
+  ou: Infrastructure
+infra-devops:
+  id: '111111171117'
+  ou: Infrastructure
+platform-dev:
+  id: '111111181118'
+  ou: NonProd
+platform-stage:
+  id: '111111191119'
+  ou: NonProd
+analytics-dev:
+  id: '111111201120'
+  ou: NonProd
+platform-prod:
+  id: '111111211121'
+  ou: Prod
+analytics-prod:
+  id: '111111221122'
+  ou: Prod
+platform-sandbox:
+  id: '111111231123'
+  ou: Sandbox

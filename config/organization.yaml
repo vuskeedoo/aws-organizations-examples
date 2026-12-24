@@ -1,0 +1,6 @@
+prefix: company
+management: mgmt-billing
+primary_region: us-west-2
+regions:
+- us-west-2
+- us-east-1

@@ -1,0 +1,14 @@
+Environment:
+- dev
+- stage
+- prod
+- shared
+- sandbox
+ManagedBy:
+- terraform
+- manual
+- gitops
+Criticality:
+- high
+- medium
+- low
